@@ -8,4 +8,10 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [vue()],
+  server: {
+    forwardConsole: {
+      unhandledErrors: true,
+      logLevels: ['log', 'warn', 'error', 'info', 'debug']  // 把所有级别都加上
+    }
+  }
 })

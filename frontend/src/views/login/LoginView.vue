@@ -1,0 +1,41 @@
+<script setup lang="ts">
+import { ref } from 'vue';
+import { login } from '../../service/loginService';
+
+const name = ref("");
+const password = ref("")
+
+const onLogin = async () => {
+    if (name.value == "") {
+        //TODO: 姓名不为空
+        return
+    }
+    if (password.value == "") {
+        //TODO: 密码不为空
+        return
+    }
+    const result = await login(name.value, password.value)
+}
+</script>
+<template>
+    <t-layout>
+        <t-aside style="width: 66%;height: 100vh">
+            <img src="./assets/login_background.webp" alt="" style="width: 100%;
+    height: 100%;
+    object-fit: cover;">
+        </t-aside>
+        <t-layout style="width: 34%;height: 100vh;">
+            <t-space direction="vertical">
+                <t-form @submit="onLogin">
+                    <t-form-item label="用户名" name="name">
+                        <t-input v-model="name"></t-input>
+                    </t-form-item>
+                    <t-form-item label="密码" name="password">
+                        <t-input v-model="password"></t-input>
+                    </t-form-item>
+                    <t-button type="submit">登录</t-button>
+                </t-form>
+            </t-space>
+        </t-layout>
+    </t-layout>
+</template>

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 </script>
-
 <template>
-Hinjin
+    <router-view></router-view>
 </template>
