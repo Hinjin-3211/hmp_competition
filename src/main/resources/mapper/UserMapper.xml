@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hinjin.hmp_competition.mapper.UserMapper">
+
+    <select id="selectByName" resultType="com.hinjin.hmp_competition.entity.User">
+        select *
+        from user
+        where name = #{name}
+    </select>
+
+    <select id="selectByEmail" resultType="com.hinjin.hmp_competition.entity.User">
+        select *
+        from user
+        where email = #{email}
+    </select>
+
+    <select id="selectByPhone" resultType="com.hinjin.hmp_competition.entity.User">
+        select *
+        from user
+        where phone = #{phone}
+    </select>
+
+    <insert id="insert">
+        insert into user (name, password, email, phone, authority,avatar) 
+        values (#{name}, #{password}, #{email}, #{phone},#{authority},#{avatar})
+    </insert>
+
+    <select id="selectByEmailOrPhoneOrName" resultType="com.hinjin.hmp_competition.entity.User">
+        select * from user
+        <where>
+            <if test="email != null and email != ''">
+                or email = #{email}
+            </if>
+            <if test="phone != null and phone != ''">
+                or phone = #{phone}
+            </if>
+            <if test="name != null and name != ''">
+                or name = #{name}
+            </if>
+        </where>
+    </select>
+</mapper>
