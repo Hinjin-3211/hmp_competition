@@ -58,10 +58,10 @@ const formRule = {
             <t-input v-model="formData.name"></t-input>
         </t-form-item>
         <t-form-item label="密码" name="password" help="长度6-15位，包括数字+字母">
-            <t-input v-model="formData.password"></t-input>
+            <t-input type="password" v-model="formData.password"></t-input>
         </t-form-item>
         <t-form-item label="确认密码" name="rePassword" help="再次输入密码">
-            <t-input v-model="formData.rePassword"></t-input>
+            <t-input type="password" v-model="formData.rePassword"></t-input>
         </t-form-item>
         <t-form-item label="手机号" name="phone" help="后续可使用手机号登录">
             <t-input v-model="formData.phone"></t-input>

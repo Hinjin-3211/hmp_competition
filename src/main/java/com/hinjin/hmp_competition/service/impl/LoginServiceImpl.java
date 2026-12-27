@@ -2,6 +2,7 @@ package com.hinjin.hmp_competition.service.impl;
 
 import java.util.List;
 
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.hinjin.hmp_competition.dto.LoginDto;
@@ -11,6 +12,7 @@ import com.hinjin.hmp_competition.entity.User.Authority;
 import com.hinjin.hmp_competition.mapper.UserMapper;
 import com.hinjin.hmp_competition.service.LoginService;
 import com.hinjin.hmp_competition.utils.BusinessException;
+import com.hinjin.hmp_competition.utils.JwtUtil;
 import com.hinjin.hmp_competition.utils.ResultCode;
 import com.hinjin.hmp_competition.vo.LoginVo;
 
@@ -26,6 +28,8 @@ public class LoginServiceImpl implements LoginService {
 
     private final UserMapper userMapper;
 
+    private final BCryptPasswordEncoder passwordEncoder;
+
     @Override
     public LoginVo login(LoginDto req) {
         User user;
@@ -37,10 +41,19 @@ public class LoginServiceImpl implements LoginService {
             user = userMapper.selectByName(req.getName());
         if (user == null)
             throw new BusinessException(ResultCode.USER_NOT_EXIST);
-        if (user.getPassword().equals(req.getPassword()))
-            return LoginVo.builder().token("ttookkeenn").avatar("aavvaattaarr").build();
-        else
+        if (!passwordEncoder.matches(req.getPassword(), user.getPassword()))
             throw new BusinessException(ResultCode.PASSWORD_ERROR);
+        JwtUtil jwtUtil = new JwtUtil();
+        return LoginVo.builder()
+                .token(jwtUtil.generateToken(
+                        Long.valueOf(user.getId()),
+                        user.getName(),
+                        user.getAuthority()))
+                .avatar(user.getAvatar())
+                .name(user.getName())
+                .authority(user.getAuthority())
+                .id(user.getId())
+                .build();
 
     }
 
@@ -66,7 +79,7 @@ public class LoginServiceImpl implements LoginService {
             throw new BusinessException(ResultCode.EMAIL_INVALID);
         User user = User.builder()
                 .name(request.getName())
-                .password(request.getPassword())
+                .password(passwordEncoder.encode(request.getPassword()))
                 .email(request.getEmail())
                 .phone(request.getPhone())
                 .authority(Authority.USER)

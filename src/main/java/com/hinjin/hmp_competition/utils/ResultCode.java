@@ -6,6 +6,7 @@ import lombok.Getter;
 public enum ResultCode {
 
     Fail(400, "失败"),
+    JWTAuthorityError(401, "JWT权限错误"),
     USER_NOT_EXIST(1001, "用户不存在"),
     PASSWORD_ERROR(1002, "密码错误"),
     USER_NAME_INVALID(1003, "用户名不合法"),

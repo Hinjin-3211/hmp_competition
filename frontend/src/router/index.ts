@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { useUserStore } from '../stores/user.ts'
 
 const router = createRouter({
     history: createWebHistory(),
@@ -15,6 +16,15 @@ const router = createRouter({
             ]
         }
     ]
+})
+
+router.beforeEach((to, _, next) => {
+    const token = useUserStore().getToken
+    if (to.path !== '/login' && to.path !== '/register' && !token) {
+        next('/login')
+    } else {
+        next()
+    }
 })
 
 export default router

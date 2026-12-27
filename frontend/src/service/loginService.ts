@@ -1,9 +1,15 @@
-import { request, type Result } from "./utils"
+import { useUserStore } from "../stores/user";
+import { request, type Result } from "../utils/api"
 
 const url = "/login"
 
+
 export const login = async (data: LoginDTO): Promise<Result<LoginVO>> => {
     const res = await request(url + "/login", data);
+    if (res.code === 200) {
+        const userStore = useUserStore()
+        userStore.loginUpdate(res.result);
+    }
     return res;
 }
 export type LoginDTO = {
@@ -11,9 +17,13 @@ export type LoginDTO = {
     password: string,
 }
 export type LoginVO = {
+    name: string,
+    id: number,
+    authority: Authority,
     token: string,
-    avatar: string
+    avatar: string,
 }
+export type Authority = "SUPER_ADMIN" | "ADMIN" | "USER"
 
 export const register = async (data: RegisterDTO) => {
     const res = await request(url + "/register", data)

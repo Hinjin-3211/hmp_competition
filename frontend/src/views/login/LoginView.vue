@@ -34,7 +34,7 @@ const onRegister = () => {
                         <t-input v-model="name"></t-input>
                     </t-form-item>
                     <t-form-item label="密码" name="password">
-                        <t-input v-model="password"></t-input>
+                        <t-input type="password" v-model="password"></t-input>
                     </t-form-item>
                     <t-button type="submit">登录</t-button>
                 </t-form>
