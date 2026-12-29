@@ -25,9 +25,9 @@ export type LoginVO = {
 }
 export type Authority = "SUPER_ADMIN" | "ADMIN" | "USER"
 
-export const register = async (data: RegisterDTO) => {
+export const register = async (data: RegisterDTO): Promise<Result<string>> => {
     const res = await request(url + "/register", data)
-    console.log(res)
+    return res
 
 }
 export type RegisterDTO = {

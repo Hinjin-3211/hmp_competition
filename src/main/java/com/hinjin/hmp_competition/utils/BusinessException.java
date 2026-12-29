@@ -3,6 +3,10 @@ package com.hinjin.hmp_competition.utils;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
+/**
+ * 全局业务异常封装类，内容为ResultCode枚举信息
+ * BusinessException
+ */
 @Getter
 @RequiredArgsConstructor
 public class BusinessException extends RuntimeException {

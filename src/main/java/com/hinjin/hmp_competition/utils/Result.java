@@ -4,6 +4,12 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/**
+ * 封装全局统一返回格式
+ * Result
+ * 
+ * @param <T> 返回的真正内容
+ */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

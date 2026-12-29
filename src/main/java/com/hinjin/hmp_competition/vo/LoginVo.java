@@ -5,6 +5,10 @@ import com.hinjin.hmp_competition.entity.User.Authority;
 import lombok.Builder;
 import lombok.Data;
 
+/**
+ * 用户登录功能，后端响应结果
+ * LoginVo
+ */
 @Builder
 @Data
 public class LoginVo {

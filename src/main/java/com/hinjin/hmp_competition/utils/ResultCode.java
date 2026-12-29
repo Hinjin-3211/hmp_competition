@@ -2,6 +2,10 @@ package com.hinjin.hmp_competition.utils;
 
 import lombok.Getter;
 
+/**
+ * 业务状态码，用于全局统一封装返回
+ * ResultCode
+ */
 @Getter
 public enum ResultCode {
 

@@ -15,6 +15,10 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 
+/**
+ * JWT实现逻辑类
+ * JwtUtil
+ */
 @Component
 public class JwtUtil {
     private static final String SECRET = "your-super-secret-key-at-least-32-chars";

@@ -10,6 +10,10 @@ import io.jsonwebtoken.Claims;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+/**
+ * JWT拦截器的注册与校验
+ * JWTInterceptor
+ */
 @Component
 public class JWTInterceptor implements HandlerInterceptor {
     @Autowired

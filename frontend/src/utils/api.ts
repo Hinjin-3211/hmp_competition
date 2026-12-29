@@ -4,10 +4,16 @@ import { useRouter } from "vue-router"
 
 const base_url = "http://localhost:8080/api"
 const router = useRouter()
-export type Result<T> = {
-    code: number,
+export type Result<T> = ResultSuccess<T> | ResultError
+export type ResultSuccess<T> = {
+    code: 200,
     message: string,
     result: T
+}
+export type ResultError = {
+    code: number,
+    message: string,
+    result?: never
 }
 
 const service = axios.create({
@@ -16,9 +22,17 @@ const service = axios.create({
 })
 
 export const request = async <T = any>(url: string, data?: any): Promise<Result<T>> => {
-    const res = await service.post<Result<T>>(base_url + url, data)
-    console.log(res.data)
-    return res.data
+    try {
+        const res = await service.post<Result<T>>(base_url + url, data)
+        return res.data
+    } catch (e) {
+        console.log(e)
+        return {
+            code: 399,
+            message: "服务器异常，请稍后重试",
+        }
+    }
+
 }
 
 service.interceptors.request.use(config => {
