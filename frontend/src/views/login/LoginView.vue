@@ -5,16 +5,19 @@ import { useRouter } from 'vue-router';
 import { errorMessage } from '../../utils/message';
 import RegisterView from './RegisterView.vue';
 
-const name = ref("");
-const password = ref("")
+const data = ref({
+    name: '',
+    password: ''
+})
 const router = useRouter()
 
 const onLogin = async ({ validateResult, firstError }: any) => {
+    console.log(validateResult)
     if (validateResult !== true) {
         errorMessage(firstError || '请检查表单填写');
         return;
     }
-    const result = await login({ name: name.value, password: password.value })
+    const result = await login(data.value)
     if (result.code != 200) {
         errorMessage(result.message)
         return
@@ -53,13 +56,13 @@ const onClickLoginButton = () => {
                     <div style="height: 0px;"></div>
                     <t-typography-title level="h3" style="margin: 0;">用户登录</t-typography-title>
                     <div style="height: 16px;"></div>
-                    <t-form ref="form" :rules="formRule" style="align-items: center;" labelAlign="right"
+                    <t-form :data="data" ref="form" :rules="formRule" style="align-items: center;" labelAlign="right"
                         @submit="onLogin">
                         <t-form-item label="用户名" name="name">
-                            <t-input placeholder="请输入用户名/手机号/邮箱" v-model="name"></t-input>
+                            <t-input placeholder="请输入用户名/手机号/邮箱" v-model="data.name"></t-input>
                         </t-form-item>
                         <t-form-item label="密码" name="password">
-                            <t-input placeholder="请输入密码" type="password" v-model="password"></t-input>
+                            <t-input placeholder="请输入密码" type="password" v-model="data.password"></t-input>
                         </t-form-item>
                     </t-form>
                     <div style="height: 16px;"></div>

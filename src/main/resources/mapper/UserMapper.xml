@@ -2,15 +2,25 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.hinjin.hmp_competition.mapper.UserMapper">
 
+    <select id="selectByAuthority" resultType="com.hinjin.hmp_competition.entity.User">
+        select * from user
+        <where>
+            <if test="authority != null and authority.size() > 0">
+                authority in
+                <foreach collection="authority" item="a" open="(" separator="," close=")">
+                    #{a}
+                </foreach>
+            </if>
+        </where>
+    </select>
+
     <select id="selectByName" resultType="com.hinjin.hmp_competition.entity.User">
-        select *
-        from user
+        select * from user
         where name = #{name}
     </select>
 
     <select id="selectByEmail" resultType="com.hinjin.hmp_competition.entity.User">
-        select *
-        from user
+        select * from user
         where email = #{email}
     </select>
 

@@ -6,7 +6,6 @@ onMounted(() => {
     router.push({ name: "home" })
 })
 const onChangeMenuItem = (value: number): void => {
-    console.log(value);
     switch (value) {
         case 0:
             router.push({ name: "home" })

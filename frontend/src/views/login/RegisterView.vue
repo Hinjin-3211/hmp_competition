@@ -14,6 +14,7 @@ const formData = ref({
 })
 
 const onRegister = async ({ validateResult, firstError }: any) => {
+    console.log(validateResult)
     if (validateResult !== true) {
         errorMessage(firstError || '请检查表单填写');
         return;

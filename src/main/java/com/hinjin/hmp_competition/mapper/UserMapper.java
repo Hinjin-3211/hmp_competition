@@ -6,9 +6,12 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
 import com.hinjin.hmp_competition.entity.User;
+import com.hinjin.hmp_competition.entity.User.Authority;
 
 @Mapper
 public interface UserMapper {
+
+    public List<User> selectByAuthority(@Param("authority") List<Authority> authority);
 
     public User selectByName(@Param("name") String name);
 
