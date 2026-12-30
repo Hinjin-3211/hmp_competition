@@ -20,7 +20,11 @@ public class Dataset {
     private String name;
     private LocalDateTime createTime;
     private LocalDateTime updateTime;
-    private String status;
-    private Long operatorId;
+    private DatasetStatus status;
+    private Long operactorId;
+
+    public enum DatasetStatus {
+        PRIVATE, PUBLIC
+    }
 
 }

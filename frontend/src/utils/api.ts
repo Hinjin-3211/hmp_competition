@@ -24,13 +24,15 @@ const service = axios.create({
 export const request = async <T = any>(url: string, data?: any): Promise<Result<T>> => {
     try {
         const res = await service.post<Result<T>>(base_url + url, data)
+        console.log(res)
         return res.data
     } catch (e) {
-        console.log(e)
-        return {
+        const error = {
             code: 399,
             message: "服务器异常，请稍后重试",
         }
+        console.log(error)
+        return error
     }
 
 }

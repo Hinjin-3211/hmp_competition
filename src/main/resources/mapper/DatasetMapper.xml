@@ -6,4 +6,13 @@
         select * from dataset
     </select>
 
+    <select id="selectByName" resultType="com.hinjin.hmp_competition.entity.Dataset">
+        select * from dataset where name = #{name}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        insert into dataset (name, create_time, update_time, operactor_id, status) 
+        values (#{name}, now(), now(), #{operactorId},#{status})
+    </insert>
+
 </mapper>

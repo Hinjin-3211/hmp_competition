@@ -20,6 +20,9 @@ public enum ResultCode {
     USER_NAME_EXIST(1007, "用户名已存在"),
     EMAIL_EXIT(1008, "邮箱已存在"),
     PHONE_EXIT(1009, "手机号已存在"),
+    AUTHORITY_LACK(1010, "权限不足"),
+    DATASET_NAME_EXIST(1011, "名称已存在"),
+    DATABASE_ERROR(998, "数据库异常"),
     test(999, "测试异常"),
     SUCCESS(200, "成功");
 

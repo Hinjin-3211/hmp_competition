@@ -29,15 +29,21 @@ public class JWTInterceptor implements HandlerInterceptor {
         if (token != null && token.startsWith("Bearer ")) {
             try {
                 Claims claims = jwtUtil.parseToken(token.substring(7));
+                UserContext.set(claims);
                 request.setAttribute("id", claims.get("id"));
                 request.setAttribute("name", claims.get("name"));
                 request.setAttribute("authority", Authority.valueOf((int) claims.get("authority")));
-                System.out.println(request.getAttribute("authority"));
                 return true;
             } catch (Exception e) {
                 throw new BusinessException(ResultCode.JWTAuthorityError);
             }
         }
         throw new BusinessException(ResultCode.JWTAuthorityError);
+    }
+
+    @Override
+    public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex)
+            throws Exception {
+        UserContext.clear();
     }
 }

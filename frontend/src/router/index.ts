@@ -12,7 +12,10 @@ const router = createRouter({
             component: () => import("../layout/index.vue"),
             children: [
                 { path: "/home", name: "home", component: () => import("../views/home/HomeView.vue") },
-                { path: "/dataset", name: "dataset", component: () => import("../views/dataset/DatasetView.vue") }
+                { path: "/dataset", name: "dataset", component: () => import("../views/dataset/DatasetView.vue") },
+                { path: "/dataset/:datasetId", name: "datasetDetail", component: () => import("../views/dataset/DatasetDetail.vue") },
+                { path: "/test", name: "test", component: () => import("../views/Test.vue") },
+
             ]
         }
     ]

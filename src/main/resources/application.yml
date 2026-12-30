@@ -16,3 +16,6 @@ mybatis:
 
 frontend:
   url: http://localhost:5173
+
+file:
+  path: C:\Project\hmp_competition\file

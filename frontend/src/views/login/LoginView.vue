@@ -12,7 +12,6 @@ const data = ref({
 const router = useRouter()
 
 const onLogin = async ({ validateResult, firstError }: any) => {
-    console.log(validateResult)
     if (validateResult !== true) {
         errorMessage(firstError || '请检查表单填写');
         return;

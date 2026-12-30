@@ -16,4 +16,12 @@ public interface DatasetService {
      * @return 一个数组，代表每一个数据集
      */
     public List<DatasetVo> getDatasets();
+
+    /**
+     * 添加一个数据集，一开始只要给一个不重复名字就可以了。只有管理员才有权利
+     * 
+     * @param name 数据集名称，不可重复
+     * @return
+     */
+    public String addDataset(String name);
 }

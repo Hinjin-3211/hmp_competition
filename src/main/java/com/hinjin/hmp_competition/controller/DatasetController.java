@@ -33,4 +33,10 @@ public class DatasetController {
         List<DatasetVo> result = datasetService.getDatasets();
         return Result.success(result);
     }
+
+    @PostMapping("/addDataset")
+    public Result<String> addDatasets(String name) {
+        String r = datasetService.addDataset(name);
+        return Result.success(r);
+    }
 }

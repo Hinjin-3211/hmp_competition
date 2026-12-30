@@ -2,6 +2,8 @@ package com.hinjin.hmp_competition.vo;
 
 import java.time.LocalDateTime;
 
+import com.hinjin.hmp_competition.entity.Dataset.DatasetStatus;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -20,7 +22,7 @@ public class DatasetVo {
     private String name;
     private LocalDateTime createTime;
     private LocalDateTime updateTime;
-    private String status;
+    private DatasetStatus status;
     private String operator;
 
 }
