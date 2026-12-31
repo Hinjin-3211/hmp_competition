@@ -15,4 +15,17 @@
         values (#{name}, now(), now(), #{operactorId},#{status})
     </insert>
 
+    <update id="update">
+        update dataset
+        <set>
+            <if test="name!=null and name != '' ">name = #{name},</if>
+            <if test="status!=null and status != '' ">status = #{status},</if>
+            <if test="isReadmeExist!=null and isReadmeExist != '' ">is_readme_exist = #{isReadmeExist},</if>
+            <if test="isTrainDatasetExist!=null and isTrainDatasetExist != '' ">is_train_dataset_exist = #{isTrainDatasetExist},</if>
+            <if test="isTestDatasetExist!=null and isTestDatasetExist != '' ">is_test_dataset_exist = #{isTestDatasetExist},</if>
+            <if test="isPilelineExist!=null and isPilelineExist != '' ">is_pileline_exist = #{isPilelineExist},</if>  update_time=now()
+        </set>
+        where id = #{id}
+    </update>
+
 </mapper>

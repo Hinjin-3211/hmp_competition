@@ -2,6 +2,9 @@ package com.hinjin.hmp_competition.service;
 
 import java.util.List;
 
+import org.springframework.web.multipart.MultipartFile;
+
+import com.hinjin.hmp_competition.vo.DatasetDetailVo;
 import com.hinjin.hmp_competition.vo.DatasetVo;
 
 /**
@@ -24,4 +27,18 @@ public interface DatasetService {
      * @return
      */
     public String addDataset(String name);
+
+    /**
+     * 返回一个数据集的详细信息，私有只有自己和超管知道，公开任何人都可以看
+     * 
+     * @param id 数据集的id
+     * @return 数据集的详细信息
+     */
+    public DatasetDetailVo datasetDetail(Long id);
+
+    public void uploadReadme(Long id, MultipartFile file);
+
+    public String getReadme(Long id);
+
+    public String uploadDataset(Long id, Boolean isTrain, MultipartFile file);
 }

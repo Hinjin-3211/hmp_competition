@@ -22,6 +22,10 @@ public class Dataset {
     private LocalDateTime updateTime;
     private DatasetStatus status;
     private Long operactorId;
+    private Integer isReadmeExist;
+    private Integer isTrainDatasetExist;
+    private Integer isTestDatasetExist;
+    private Integer isPilelineExist;
 
     public enum DatasetStatus {
         PRIVATE, PUBLIC

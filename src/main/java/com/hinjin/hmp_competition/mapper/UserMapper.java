@@ -4,12 +4,16 @@ import java.util.List;
 
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
 
 import com.hinjin.hmp_competition.entity.User;
 import com.hinjin.hmp_competition.entity.User.Authority;
 
 @Mapper
 public interface UserMapper {
+
+    @Select("select * from user where id = #{id};")
+    public User selectById(@Param("id") Long id);
 
     public List<User> selectByAuthority(@Param("authority") List<Authority> authority);
 

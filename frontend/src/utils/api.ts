@@ -24,7 +24,7 @@ const service = axios.create({
 export const request = async <T = any>(url: string, data?: any): Promise<Result<T>> => {
     try {
         const res = await service.post<Result<T>>(base_url + url, data)
-        console.log(res)
+        console.log(res.data)
         return res.data
     } catch (e) {
         const error = {

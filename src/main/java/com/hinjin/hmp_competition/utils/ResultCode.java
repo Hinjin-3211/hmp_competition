@@ -21,8 +21,13 @@ public enum ResultCode {
     EMAIL_EXIT(1008, "邮箱已存在"),
     PHONE_EXIT(1009, "手机号已存在"),
     AUTHORITY_LACK(1010, "权限不足"),
-    DATASET_NAME_EXIST(1011, "名称已存在"),
+    DATASET_NAME_EXIST(1011, "数据集名称已存在"),
+    DATASET_NOT_EXIST(1012, "数据集不存在"),
+    NO_AUTHORITY(1013, "无权访问"),
+    IO_ERROR(1014, "文件传输异常"),
+    FILE_NOT_EXIST(1015, "文件不存在"),
     DATABASE_ERROR(998, "数据库异常"),
+
     test(999, "测试异常"),
     SUCCESS(200, "成功");
 

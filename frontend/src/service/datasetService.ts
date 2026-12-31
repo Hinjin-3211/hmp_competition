@@ -22,23 +22,8 @@ export const addDataset = async (name: String): Promise<Result<String>> => {
     return res
 }
 export const getDatasetDetail = async (id: number): Promise<Result<DatasetDetail>> => {
-    return {
-        code: 200,
-        message: "success",
-        result: {
-            id: id,
-            name: "hinjin",
-            createTime: "2026-12-30T17:23:50",
-            updateTime: "2026-12-30T17:23:50",
-            status: "PRIVATE",
-            operactor: "hinjin3211",
-            operactorId: 100003,
-            isTrainDatasetExist: false,
-            isTestDatasetExist: false,
-            readmePath: "",
-            isPipelineExist: false,
-        }
-    }
+    const res = await request(url + "/datasetDetail" + "?id=" + id, "")
+    return res
 }
 export type DatasetDetail = {
     id: number,
@@ -48,8 +33,13 @@ export type DatasetDetail = {
     status: DatasetStatus,
     operactor: string,
     operactorId: number,
-    isTrainDatasetExist: boolean,
-    isTestDatasetExist: boolean,
-    readmePath: string,
-    isPipelineExist: boolean,
+    isTrainDatasetExist: number,
+    isTestDatasetExist: number,
+    isReadmeExist: number,
+    isPipelineExist: number,
+}
+
+export const getReadme = async (id: number): Promise<string> => {
+    const res = await request(url + "/getReadme" + "?id=" + id, "")
+    return res.result
 }
